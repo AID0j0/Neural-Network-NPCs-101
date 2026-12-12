@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://denvruins00001"]
+
+[ext_resource type="Script" uid="uid://bxp743u15hw2s" path="res://scenes/levels/spawn_manager.gd" id="1_spmgr"]
+[ext_resource type="PackedScene" uid="uid://vmxdx6o5kvjc" path="res://scenes/levels/spawn_point.tscn" id="2_sppt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(100, 0.2, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(100, 0.2, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_ground"]
+albedo_color = Color(0.35, 0.3, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(100, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_x"]
+size = Vector3(100, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_z"]
+size = Vector3(1, 5, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_z"]
+size = Vector3(1, 5, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_wall"]
+albedo_color = Color(0.45, 0.4, 0.35, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(2, 4, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_pillar"]
+size = Vector3(2, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_pillar"]
+albedo_color = Color(0.5, 0.45, 0.4, 1)
+roughness = 0.7
+
+[node name="Ruins" type="Node3D"]
+
+; Ground plane
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial_ground")
+
+; Boundary walls
+[node name="WallNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -50)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("BoxShape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("BoxShape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.5, 0)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("BoxShape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 2.5, 0)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("BoxShape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+; Scattered ruin pillars — create navigation obstacles
+; Pillars placed in clusters around the arena to create chokepoints
+
+[node name="Pillar_01" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 2, -15)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_01"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_01"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_02" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -18)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_02"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_02"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_03" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2, 15)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_03"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_03"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_04" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2, 12)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_04"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_04"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_05" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2, 20)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_05"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_05"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_06" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, -20)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_06"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_06"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_07" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 25)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_07"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_07"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_08" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -25)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_08"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_08"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_09" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, 0)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_09"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_09"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_10" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, 0)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_10"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_10"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_11" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, 30)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_11"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_11"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="Pillar_12" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -30)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillar_12"]
+shape = SubResource("BoxShape_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillar_12"]
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial_pillar")
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("1_spmgr")
+
+[node name="SpawnPoint1" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -40)
+spawn_number = 1
+
+[node name="SpawnPoint2" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -40)
+spawn_number = 2
+
+[node name="SpawnPoint3" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 40)
+spawn_number = 3
+
+[node name="SpawnPoint4" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 40)
+spawn_number = 4
+
+[node name="SpawnPoint5" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+spawn_number = 5
+
+[node name="SpawnPoint6" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+spawn_number = 6
+
+[node name="SpawnPoint7" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 10)
+spawn_number = 6
+
+[node name="SpawnPoint8" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -10)
+spawn_number = 6
+
+[node name="SpawnPoint9" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)

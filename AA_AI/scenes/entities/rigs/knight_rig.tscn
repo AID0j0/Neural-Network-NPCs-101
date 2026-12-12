@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bnfuj6nmeqaq5"]
+
+[ext_resource type="Script" uid="uid://bn666vlvdonix" path="res://scenes/entities/rigs/knight_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c338ek1x1yn3n" path="res://assets/kaykit/characters/Knight.glb" id="2_mesh"]
+[ext_resource type="PackedScene" uid="uid://dusqvxl6fynvm" path="res://scenes/entities/props/sword.tscn" id="3_sword"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/wand.tscn" id="4_wand"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/shield.tscn" id="5_shield"]
+
+[node name="KnightRig" type="Node3D" unique_id=223906140]
+script = ExtResource("1_script")
+
+[node name="Knight" parent="." unique_id=1792819153 instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="." unique_id=970577575]
+transform = Transform3D(-0.999999, 4.6839318e-07, 4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.99999946, 3.9761645e-07, 0.99999946, 5.358822e-07, -0.8831323, 1.0492611, -7.2884757e-07)
+bone_name = "handslot.r"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../Knight/Rig_Medium/Skeleton3D")
+
+[node name="SwordProp" parent="RightHand_Slot" unique_id=564466071 instance=ExtResource("3_sword")]
+
+[node name="WandProp" parent="RightHand_Slot" unique_id=1396987579 instance=ExtResource("4_wand")]
+visible = false
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="." unique_id=893937879]
+transform = Transform3D(-0.99999887, -3.9761176e-07, -3.6810383e-07, -4.6604322e-07, -5.3096744e-07, 0.99999934, -4.758466e-07, 0.99999934, 6.2344856e-07, 0.88313216, 1.0492611, -6.824021e-07)
+bone_name = "handslot.l"
+bone_idx = 8
+use_external_skeleton = true
+external_skeleton = NodePath("../Knight/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" unique_id=495881310 instance=ExtResource("5_shield")]
+transform = Transform3D(0.9895241, -0.03794872, -0.1392897, 0.03794873, 0.99927616, -0.0026567578, 0.13928969, -0.0026569366, 0.9902481, -5.9604645e-08, 0.025232479, 0.09261498)

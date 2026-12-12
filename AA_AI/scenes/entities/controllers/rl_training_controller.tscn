@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnlnks2rvpda3"]
+
+[ext_resource type="Script" uid="uid://bckdrsv2hijbh" path="res://scenes/entities/controllers/rl_training_controller.gd" id="1_rlc"]
+
+[node name="RLTrainingController" type="Node3D" unique_id=1700713638]
+script = ExtResource("1_rlc")

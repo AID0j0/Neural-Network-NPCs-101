@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dsword2h01"]
+
+[ext_resource type="Script" uid="uid://beiill4rd17rk" path="res://scenes/combat/sword.gd" id="1_sword"]
+[ext_resource type="PackedScene" uid="uid://d21wlj705kqfy" path="res://assets/kaykit/props/sword_2handed.gltf" id="2_mesh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sword"]
+height = 2.5
+radius = 0.25
+
+[node name="Sword" type="Area3D" unique_id=1031903780]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_sword")
+weapon_name = "Two-Handed Sword"
+
+[node name="SwordMesh" parent="." unique_id=170950716 instance=ExtResource("2_mesh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=7603397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0483398, 0)
+shape = SubResource("CylinderShape3D_sword")

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/rigs/rogue_hooded_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Rogue_Hooded.glb" id="2_mesh"]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/props/shield.tscn" id="3_shield"]
+
+[node name="RogueHoodedRig" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Rogue_Hooded" parent="." instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+use_external_skeleton = true
+external_skeleton = NodePath("../Rogue_Hooded/Rig_Medium/Skeleton3D")
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.l"
+use_external_skeleton = true
+external_skeleton = NodePath("../Rogue_Hooded/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" instance=ExtResource("3_shield")]
+transform = Transform3D(0.9895241, -0.03794872, -0.1392897, 0.03794873, 0.99927616, -0.0026567578, 0.13928969, -0.0026569366, 0.9902481, -5.9604645e-08, 0.025232479, 0.09261498)

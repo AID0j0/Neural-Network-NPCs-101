@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DifficultyConfig" format=3 uid="uid://co54bj7v2gbjq"]
+
+[ext_resource type="Script" uid="uid://c4itfab2xv2s8" path="res://scenes/levels/difficulty_config.gd" id="1_dcfg"]
+
+[resource]
+script = ExtResource("1_dcfg")
+difficulty_id = 2
+display_name = "course L2 - dummy 54 / guard 36 / hunter 10, HP 100 (5 hits), npc dmg 20.0, agent dmg 20, cadence 30, clock 4000, block 16.8, punch 0.05, near 100%, cap 10m (dead at gift 100), NPC-stun (unified) 9.46s"
+environment_name = "Env_ManorB3"
+num_npcs = 1
+team_lives = 1
+player_speed_multiplier = 1.0
+npc_dummy_share = 54.0
+npc_guard_share = 36.0
+npc_hunter_share = 10.0
+spawn_nearby = 100.0
+spawn_max_distance = 10.0
+npc_block_chance = 16.8
+npc_punch_on_block_chance = 20.0
+npc_punch_share = 0.05
+npc_shuffle_chance = 0.18
+npc_guard_crush_stun = 9.46
+npc_counter_stun = 9.46

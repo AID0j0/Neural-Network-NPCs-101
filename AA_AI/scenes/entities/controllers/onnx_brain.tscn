@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cqrm8epnovkx5"]
+
+[ext_resource type="Script" uid="uid://c0rxd4op1bt3a" path="res://scenes/entities/controllers/onnx_brain.gd" id="1_brain"]
+
+[node name="OnnxBrain" type="Node" unique_id=2020939929]
+script = ExtResource("1_brain")
+model_path = "res://models/m42_17M5_peak.onnx"

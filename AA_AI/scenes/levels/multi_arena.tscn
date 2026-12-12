@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b72mtaju7bs0n"]
+
+[ext_resource type="Script" uid="uid://c6b7qy8byouws" path="res://scenes/levels/multi_arena.gd" id="1_mamgr"]
+[ext_resource type="PackedScene" uid="uid://dqdyxq525cyo4" path="res://scenes/levels/shared_environment.tscn" id="2_shared"]
+[ext_resource type="PackedScene" uid="uid://car0xj4hcrab5" path="res://scenes/levels/arena.tscn" id="3_arena"]
+
+[node name="MultiArena" type="Node3D" unique_id=1903030812]
+script = ExtResource("1_mamgr")
+
+[node name="OverviewCamera" type="Camera3D" parent="." unique_id=621865742]
+transform = Transform3D(-1, 0, 0, 0, 0.99631536, 0.08576578, 0, -0.08576578, 0.99631536, 83.427, 22.08545, 222.834)
+fov = 55.0
+
+[node name="SharedEnvironment" parent="." unique_id=780196956 instance=ExtResource("2_shared")]
+
+[node name="Arenas" type="Node3D" parent="." unique_id=1127392725]
+
+[node name="Arena_0" parent="Arenas" unique_id=486227636 instance=ExtResource("3_arena")]
+
+[node name="Arena_1" parent="Arenas" unique_id=907237569 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
+arena_index = 1
+
+[node name="Arena_2" parent="Arenas" unique_id=541129524 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, 0)
+arena_index = 2
+
+[node name="Arena_3" parent="Arenas" unique_id=1387271121 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+arena_index = 3
+
+[node name="Arena_4" parent="Arenas" unique_id=1643707353 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 200)
+arena_index = 4
+
+[node name="Arena_5" parent="Arenas" unique_id=1150894919 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, 200)
+arena_index = 5
+
+[node name="Arena_6" parent="Arenas" unique_id=1274579386 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
+arena_index = 6
+
+[node name="Arena_7" parent="Arenas" unique_id=522236864 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 400)
+arena_index = 7
+
+[node name="Arena_8" parent="Arenas" unique_id=803220956 instance=ExtResource("3_arena")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 400, 0, 400)
+arena_index = 8

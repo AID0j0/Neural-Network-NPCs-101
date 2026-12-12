@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://xy6wklksegxs"]
+
+[ext_resource type="Shape3D" path="res://scenes/levels/stone_arena_col.tres" id="1_col"]
+[ext_resource type="ArrayMesh" uid="uid://hwx1pgsg43qw" path="res://scenes/levels/stone_arena_mesh.tres" id="1_mesh"]
+[ext_resource type="Script" uid="uid://bxp743u15hw2s" path="res://scenes/levels/spawn_manager.gd" id="2_spmgr"]
+[ext_resource type="PackedScene" uid="uid://vmxdx6o5kvjc" path="res://scenes/levels/spawn_point.tscn" id="3_sppt"]
+[ext_resource type="PackedScene" path="res://scenes/levels/pine_tree.tscn" id="4_tree"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.19, 0.28, 0.51, 1)
+sky_horizon_color = Color(0.51, 0.62, 0.71, 1)
+ground_bottom_color = Color(0.21, 0.31, 0.55, 1)
+ground_horizon_color = Color(0.51, 0.62, 0.71, 1)
+ground_curve = 0.13
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.35, 0.35, 0.35, 1)
+ambient_light_sky_contribution = 0.15
+
+[sub_resource type="StandardMaterial3D" id="terrain_mat"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(100, 1, 100)
+
+[node name="StoneArena" type="Node3D" unique_id=774266766]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=528805813]
+environment = SubResource("env")
+
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=24283326]
+material_override = SubResource("terrain_mat")
+mesh = ExtResource("1_mesh")
+
+[node name="TerrainBody" type="StaticBody3D" parent="." unique_id=870346967]
+
+[node name="FloorCol" type="CollisionShape3D" parent="TerrainBody" unique_id=718577171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("floor_shape")
+
+[node name="TrimeshCol" type="CollisionShape3D" parent="TerrainBody" unique_id=1756817429]
+shape = ExtResource("1_col")
+
+[node name="Trees" type="Node3D" parent="." unique_id=770568912]
+
+[node name="Tree_0" parent="Trees" unique_id=187723465 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, -25)
+
+[node name="Tree_1" parent="Trees" unique_id=1333214750 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10, 0, -22)
+
+[node name="Tree_2" parent="Trees" unique_id=335758313 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 20, 0, -15)
+
+[node name="Tree_3" parent="Trees" unique_id=1339668340 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 25, 0, 0)
+
+[node name="Tree_4" parent="Trees" unique_id=1564709886 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 20, 0, 15)
+
+[node name="Tree_5" parent="Trees" unique_id=613819684 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10, 0, 22)
+
+[node name="Tree_6" parent="Trees" unique_id=260333705 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 25)
+
+[node name="Tree_7" parent="Trees" unique_id=999380523 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -10, 0, 22)
+
+[node name="Tree_8" parent="Trees" unique_id=1354102924 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -20, 0, 15)
+
+[node name="Tree_9" parent="Trees" unique_id=1479037766 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -25, 0, 0)
+
+[node name="Tree_10" parent="Trees" unique_id=1641771288 instance=ExtResource("4_tree")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -20, 0, -15)
+
+[node name="Tree_11" parent="Trees" unique_id=348075903 instance=ExtResource("4_tree")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -10, 0, -22)
+
+[node name="Tree_12" parent="Trees" unique_id=1348898817 instance=ExtResource("4_tree")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 30, 0, -30)
+
+[node name="Tree_13" parent="Trees" unique_id=1752675975 instance=ExtResource("4_tree")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 30, 0, 30)
+
+[node name="Tree_14" parent="Trees" unique_id=1451040449 instance=ExtResource("4_tree")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -30, 0, 30)
+
+[node name="Tree_15" parent="Trees" unique_id=812927634 instance=ExtResource("4_tree")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -30, 0, -30)
+
+[node name="SpawnManager" type="Node" parent="." unique_id=1835323750]
+script = ExtResource("2_spmgr")
+
+[node name="SpawnPoint1" parent="SpawnManager" unique_id=644660469 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="SpawnPoint2" parent="SpawnManager" unique_id=1112348698 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, 25)
+spawn_number = 2
+
+[node name="SpawnPoint3" parent="SpawnManager" unique_id=1102774227 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, 25)
+spawn_number = 3
+
+[node name="SpawnPoint4" parent="SpawnManager" unique_id=724229299 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2, -20)
+spawn_number = 4
+
+[node name="SpawnPoint5" parent="SpawnManager" unique_id=753334881 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, -20)
+spawn_number = 5
+
+[node name="SpawnPoint6" parent="SpawnManager" unique_id=457501781 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -30)
+spawn_number = 6
+
+[node name="SpawnPoint7" parent="SpawnManager" unique_id=1336851453 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -30)
+spawn_number = 7
+
+[node name="SpawnPoint8" parent="SpawnManager" unique_id=813026601 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 2, 5)
+spawn_number = 8
+
+[node name="SpawnPoint9" parent="SpawnManager" unique_id=1213258177 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 2, 5)
+spawn_number = 9

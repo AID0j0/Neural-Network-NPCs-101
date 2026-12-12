@@ -1,0 +1,11 @@
+Model Information:
+* title:	Casa De Cancer
+* source:	https://sketchfab.com/3d-models/casa-de-cancer-86bd39f9c92b4aa4add8def2ae8a266a
+* author:	Adriano.Fontoura.Fraga (https://sketchfab.com/Adriano.Fontoura.Fraga)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Casa De Cancer" (https://sketchfab.com/3d-models/casa-de-cancer-86bd39f9c92b4aa4add8def2ae8a266a) by Adriano.Fontoura.Fraga (https://sketchfab.com/Adriano.Fontoura.Fraga) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

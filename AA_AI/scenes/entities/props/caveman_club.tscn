@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kaykit/props/Caveman_Club.gltf" id="1_prop"]
+
+[node name="CavemanClubProp" type="Node3D"]
+
+[node name="club" parent="." instance=ExtResource("1_prop")]

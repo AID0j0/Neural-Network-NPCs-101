@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kaykit/stuff/Dungeon_Pack_1.1_EXTRA/wall_crossing.gltf" id="1_obj"]
+
+[sub_resource type="BoxShape3D" id="box_col"]
+size = Vector3(4.0000, 4.0000, 4.0001)
+
+[node name="wall_crossing" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_obj")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 2.0000, 0.0000)
+shape = SubResource("box_col")

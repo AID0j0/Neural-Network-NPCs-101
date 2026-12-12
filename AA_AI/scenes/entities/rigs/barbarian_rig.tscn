@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://hkss64kv8w1j"]
+
+[ext_resource type="Script" uid="uid://dxyugjs5hk4i3" path="res://scenes/entities/rigs/barbarian_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b4qtak3bhgbo6" path="res://assets/kaykit/characters/Barbarian.glb" id="2_mesh"]
+[ext_resource type="PackedScene" uid="uid://dusqvxl6fynvm" path="res://scenes/entities/props/sword.tscn" id="3_sword"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/wand.tscn" id="4_wand"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/shield.tscn" id="5_shield"]
+
+[node name="BarbarianRig" type="Node3D" unique_id=223906140]
+script = ExtResource("1_script")
+
+[node name="Barbarian" parent="." unique_id=1792819153 instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="." unique_id=970577575]
+transform = Transform3D(0.999999, -4.6839318e-07, -4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.99999946, -3.9761645e-07, -0.99999946, -5.358822e-07, 0.8831323, 1.0492611, 7.2884757e-07)
+bone_name = "handslot.r"
+bone_idx = 14
+use_external_skeleton = true
+external_skeleton = NodePath("../Barbarian/Rig_Medium/Skeleton3D")
+
+[node name="SwordProp" parent="RightHand_Slot" unique_id=564466071 instance=ExtResource("3_sword")]
+
+[node name="WandProp" parent="RightHand_Slot" unique_id=1396987579 instance=ExtResource("4_wand")]
+visible = false
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="." unique_id=893937879]
+transform = Transform3D(0.99999887, 3.9761176e-07, 3.6810383e-07, -4.6604322e-07, -5.3096744e-07, 0.99999934, 4.758466e-07, -0.99999934, -6.2344856e-07, -0.88313216, 1.0492611, 6.824021e-07)
+bone_name = "handslot.l"
+bone_idx = 8
+use_external_skeleton = true
+external_skeleton = NodePath("../Barbarian/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" unique_id=495881310 instance=ExtResource("5_shield")]
+transform = Transform3D(0.98820853, -0.04024786, -0.14772864, 0.040247876, 0.99918544, -0.0029904246, 0.14772864, -0.0029906034, 0.98902327, -5.9604645e-08, 0.023985937, 0.08803964)

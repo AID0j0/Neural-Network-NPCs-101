@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/kaykit/stuff/HalloweenBits_1.0_FREE/post_skull.gltf" id="1_obj"]
+
+[sub_resource type="BoxShape3D" id="box_col"]
+size = Vector3(0.8091, 4.5866, 1.8407)
+
+[node name="post_skull" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_obj")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008, 1.0067, 0.4296)
+shape = SubResource("box_col")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dqdyxq525cyo4"]
+
+; The training sun (shared by every arena). Shadows OFF (owner, 2026/10/17): hard
+; structure shadows made sunlit-vs-shadow areas a contrast confound at 84x84 --
+; the m29 F5 showed close-range whiffs against NPCs standing in shadow. The light
+; itself stays; the scene is now evenly lit.
+
+[node name="SharedEnvironment" type="Node3D" unique_id=783748554]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1354205474]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.6665689, 0.66656864, 0.66656864, 1)
+shadow_enabled = false
+directional_shadow_mode = 0
+light_bake_mode = 1

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DifficultyConfig" format=3]
+
+[ext_resource type="Script" uid="uid://c4itfab2xv2s8" path="res://scenes/levels/difficulty_config.gd" id="1_dcfg"]
+
+[resource]
+script = ExtResource("1_dcfg")
+difficulty_id = 42
+display_name = "video L42 - dummy 0 / guard 0 / hunter 100 (course L15 copy, all-hunters - NOT part of the curriculum; for videos/export), HP 100 (5 hits), npc dmg 20.0, agent dmg 20, cadence 25, clock 4800, block 30-70 rerolled/5s, punch 0.10, near 0%, cap uncapped, NPC-stun (unified) 2.50s"
+environment_name = "Env_ManorB3"
+num_npcs = 1
+timeout_frames = 4800
+team_lives = 1
+player_speed_multiplier = 1.0
+npc_dummy_share = 0.0
+npc_guard_share = 0.0
+npc_hunter_share = 100.0
+npc_block_chance = 40.0
+npc_block_chance_min = 30.0
+npc_block_chance_max = 70.0
+npc_punch_on_block_chance = 65.0
+npc_punch_share = 0.1
+npc_attack_cooldown_max = 25
+npc_guard_crush_stun = 2.5
+npc_counter_stun = 2.5

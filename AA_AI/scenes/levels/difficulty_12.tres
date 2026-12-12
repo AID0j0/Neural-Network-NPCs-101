@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DifficultyConfig" format=3 uid="uid://dkwp42em736xv"]
+
+[ext_resource type="Script" uid="uid://c4itfab2xv2s8" path="res://scenes/levels/difficulty_config.gd" id="1_dcfg"]
+
+[resource]
+script = ExtResource("1_dcfg")
+display_name = "course L12 - dummy 1 / guard 89 / hunter 10, HP 100 (5 hits), npc dmg 20.0, agent dmg 20, cadence 25, clock 4800, block 30-70 rerolled/5s, punch 0.1, near 40%, cap 30m, NPC-stun (unified) 2.5s"
+environment_name = "Env_ManorB3"
+num_npcs = 1
+difficulty_id = 12
+npc_health = 100.0
+npc_attack_damage = 20.0
+player_attack_damage = 20.0
+npc_attack_cooldown_max = 25
+timeout_frames = 4800
+team_lives = 1
+player_speed_multiplier = 1.0
+npc_dummy_share = 1.0
+npc_guard_share = 89.0
+npc_hunter_share = 10.0
+spawn_nearby = 40.0
+spawn_max_distance = 30.0
+spawn_far_share = 0.0
+npc_block_chance = 40.0
+npc_block_chance_min = 30.0
+npc_block_chance_max = 70.0
+npc_punch_on_block_chance = 65.0
+npc_punch_share = 0.1
+npc_shuffle_chance = 0.29
+npc_guard_crush_stun = 2.5
+npc_counter_stun = 2.5

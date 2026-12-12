@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://8xas23jpu5fy"]
+
+[ext_resource type="PackedScene" uid="uid://cytrtnu50aplw" path="res://scenes/levels/ancient_asylum.scn" id="1_asylum"]
+[ext_resource type="Script" uid="uid://bxp743u15hw2s" path="res://scenes/levels/spawn_manager.gd" id="2_spmgr"]
+[ext_resource type="PackedScene" uid="uid://vmxdx6o5kvjc" path="res://scenes/levels/spawn_point.tscn" id="3_sppt"]
+[ext_resource type="Texture2D" uid="uid://blnwydu8x3u0n" path="res://assets/skyboxes_etc/Panorama/Panorama_Sky_15-512x512.png" id="4_skytex"]
+
+[sub_resource type="PanoramaSkyMaterial" id="sky_mat"]
+panorama = ExtResource("4_skytex")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.5, 0.45, 0.4, 1)
+ambient_light_sky_contribution = 0.3
+
+[node name="FullAsylum" type="Node3D" unique_id=1865392064]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=833289214]
+environment = SubResource("env")
+
+[node name="Ancient_Asylum" parent="." unique_id=1883333978 instance=ExtResource("1_asylum")]
+
+[node name="SpawnManager" type="Node3D" parent="." unique_id=1721980091]
+visible = false
+script = ExtResource("2_spmgr")
+
+[node name="SpawnPoint1" parent="SpawnManager" unique_id=1704081752 instance=ExtResource("3_sppt")]
+
+[node name="SpawnPoint2" parent="SpawnManager" unique_id=1286274618 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3430738, 20.809647, 32.601883)
+spawn_number = 2
+
+[node name="SpawnPoint3" parent="SpawnManager" unique_id=824761180 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4272175, 5.42144, 53.60373)
+spawn_number = 3
+
+[node name="SpawnPoint4" parent="SpawnManager" unique_id=160862838 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.781221, 8.488085, 27.241343)
+spawn_number = 4
+
+[node name="SpawnPoint5" parent="SpawnManager" unique_id=923382149 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.34046, 12.39665, 27.558624)
+spawn_number = 5
+
+[node name="SpawnPoint6" parent="SpawnManager" unique_id=363059259 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.41537, 6.893326, 70.33504)
+spawn_number = 6
+
+[node name="SpawnPoint10" parent="SpawnManager" unique_id=1923732756 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.409563, 10.159407, 2.3910713)
+spawn_number = 6
+
+[node name="SpawnPoint7" parent="SpawnManager" unique_id=241896644 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.560356, 5.0797033, -14.642359)
+spawn_number = 6
+
+[node name="SpawnPoint8" parent="SpawnManager" unique_id=2134108767 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.694702, 2.1300926, 77.24011)
+spawn_number = 6
+
+[node name="SpawnPoint9" parent="SpawnManager" unique_id=749729030 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.802298, 13.189165, -23.337988)
+
+[node name="SpawnPoint11" parent="SpawnManager" unique_id=460812080 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.14781, 3.9657364, 63.37725)
+
+[node name="SpawnPoint12" parent="SpawnManager" unique_id=917755836 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.410728, 8.340355, 0)
+
+[node name="SpawnPoint13" parent="SpawnManager" unique_id=1799350661 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.722912, -11.823776)
+
+[node name="SpawnPoint14" parent="SpawnManager" unique_id=1929074827 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.254719, 9.890007, 10.215666)
+
+[node name="SpawnPoint15" parent="SpawnManager" unique_id=899842328 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.063505, 4.537575, 14.451056)
+
+[node name="SpawnPoint16" parent="SpawnManager" unique_id=1386006415 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.840311, 3.9089432, 11.389534)
+
+[node name="SpawnPoint17" parent="SpawnManager" unique_id=1805255009 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.736103, 21.155)
+
+[node name="SpawnPoint18" parent="SpawnManager" unique_id=1321190862 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.43376, 3.801674, 34.669643)
+
+[node name="SpawnPoint19" parent="SpawnManager" unique_id=830774473 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.685162, 4.1008415, 37.51917)
+
+[node name="SpawnPoint20" parent="SpawnManager" unique_id=458105486 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.866745, 4.354229, 47.64298)
+
+[node name="SpawnPoint21" parent="SpawnManager" unique_id=1333348247 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.500546, 14.081009, 44.450733)
+
+[node name="SpawnPoint22" parent="SpawnManager" unique_id=2136934510 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.575449, 66.11278)
+
+[node name="SpawnPoint23" parent="SpawnManager" unique_id=383130234 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.418408, 5.8220825, 63.8633)
+
+[node name="SpawnPoint24" parent="SpawnManager" unique_id=1693985592 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.37634, 6.7535534, 71.30462)
+
+[node name="SpawnPoint25" parent="SpawnManager" unique_id=1969291061 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.983398, 2.8378906, 50.59655)
+
+[node name="SpawnPoint26" parent="SpawnManager" unique_id=1503619515 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.849968, 2.4829597, -12.149212)
+
+[node name="SpawnPoint27" parent="SpawnManager" unique_id=1680261727 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.866745, 5.3007317, 58.42394)
+
+[node name="SpawnPoint28" parent="SpawnManager" unique_id=1010942120 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.37854, 8.130138, -11.067951)
+
+[node name="SpawnPoint29" parent="SpawnManager" unique_id=2036514482 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3828721, 6.186813, 76.602844)
+
+[node name="SpawnPoint30" parent="SpawnManager" unique_id=662687866 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.097725, -25.460663)

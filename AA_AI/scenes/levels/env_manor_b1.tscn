@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://tlbbm7450nd"]
+
+[ext_resource type="PackedScene" uid="uid://cqen1adqfj2q3" path="res://assets/mad_evil_manor_showdown_environment/scene.gltf" id="1_manor"]
+[ext_resource type="Script" uid="uid://bxp743u15hw2s" path="res://scenes/levels/spawn_manager.gd" id="2_spmgr"]
+[ext_resource type="PackedScene" uid="uid://vmxdx6o5kvjc" path="res://scenes/levels/spawn_point.tscn" id="3_sppt"]
+[ext_resource type="Texture2D" uid="uid://blnwydu8x3u0n" path="res://assets/skyboxes_etc/Panorama/Panorama_Sky_15-512x512.png" id="4_skytex"]
+[ext_resource type="PackedScene" uid="uid://b74omku0ekmy2" path="res://scenes/objects/table_long_broken_2.tscn" id="6_xekno"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pillar_decorated.tscn" id="10_pdec"]
+[ext_resource type="PackedScene" path="res://scenes/objects/scaffold_pillar_wall_torch.tscn" id="11_sct1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/scaffold_pillars_connected_torch.tscn" id="12_sct2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/wall_broken.tscn" id="14_miaku"]
+[ext_resource type="PackedScene" path="res://scenes/objects/trunk_large_A.tscn" id="15_trnk"]
+[ext_resource type="PackedScene" path="res://scenes/objects/column.tscn" id="19_colu"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crate_large.tscn" id="20_crat"]
+[ext_resource type="PackedScene" path="res://scenes/objects/wall_half.tscn" id="21_whlf"]
+[ext_resource type="PackedScene" path="res://scenes/objects/rocks.tscn" id="22_rcks"]
+
+[sub_resource type="PanoramaSkyMaterial" id="sky_mat"]
+panorama = ExtResource("4_skytex")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.5, 0.45, 0.4, 1)
+ambient_light_sky_contribution = 0.3
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(66, 2, 65)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(66, 2, 65)
+
+[sub_resource type="StandardMaterial3D" id="black_mat"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="BoxShape3D" id="wall_shape_x"]
+size = Vector3(17, 8, 1)
+
+[sub_resource type="BoxMesh" id="wall_mesh_x"]
+size = Vector3(17, 8, 1)
+
+[sub_resource type="BoxShape3D" id="wall_shape_z"]
+size = Vector3(1, 8, 65)
+
+[sub_resource type="BoxMesh" id="wall_mesh_z"]
+size = Vector3(1, 8, 65)
+
+[node name="Env_Manor" type="Node3D" unique_id=71232045]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1681694996]
+environment = SubResource("env")
+
+[node name="ManorModel" parent="." unique_id=1637412629 instance=ExtResource("1_manor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.779016, -7.750038, 5.950241)
+
+[node name="FloorCol" type="StaticBody3D" parent="." unique_id=302669721]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCol" unique_id=1432803107]
+shape = SubResource("floor_shape")
+debug_color = Color(0.7764706, 0.75686276, 0.6117647, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloorCol" unique_id=555000001]
+visible = false
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = SubResource("black_mat")
+
+[node name="WallNorth" type="StaticBody3D" parent="." unique_id=555000002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -30.874077)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth" unique_id=555000003]
+shape = SubResource("wall_shape_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth" unique_id=555000004]
+visible = false
+mesh = SubResource("wall_mesh_x")
+surface_material_override/0 = SubResource("black_mat")
+
+[node name="WallSouth" type="StaticBody3D" parent="." unique_id=555000005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 29.79013)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth" unique_id=555000006]
+shape = SubResource("wall_shape_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth" unique_id=555000007]
+visible = false
+mesh = SubResource("wall_mesh_x")
+surface_material_override/0 = SubResource("black_mat")
+
+[node name="WallEast" type="StaticBody3D" parent="." unique_id=555000008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.805618, 4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast" unique_id=555000009]
+shape = SubResource("wall_shape_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast" unique_id=555000010]
+visible = false
+mesh = SubResource("wall_mesh_z")
+surface_material_override/0 = SubResource("black_mat")
+
+[node name="WallWest" type="StaticBody3D" parent="." unique_id=555000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.155027, 4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest" unique_id=555000012]
+shape = SubResource("wall_shape_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest" unique_id=555000013]
+visible = false
+mesh = SubResource("wall_mesh_z")
+surface_material_override/0 = SubResource("black_mat")
+
+[node name="SpawnManager" type="Node" parent="." unique_id=392689487]
+script = ExtResource("2_spmgr")
+
+[node name="SpawnPoint1" parent="SpawnManager" unique_id=993057124 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="SpawnPoint2" parent="SpawnManager" unique_id=1300549740 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, 20)
+spawn_number = 2
+
+[node name="SpawnPoint3" parent="SpawnManager" unique_id=165070959 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, 20)
+spawn_number = 3
+
+[node name="SpawnPoint4" parent="SpawnManager" unique_id=2069525028 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, -15)
+spawn_number = 4
+
+[node name="SpawnPoint5" parent="SpawnManager" unique_id=506333417 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, -15)
+spawn_number = 5
+
+[node name="SpawnPoint6" parent="SpawnManager" unique_id=912761703 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, -25)
+spawn_number = 6
+
+[node name="SpawnPoint7" parent="SpawnManager" unique_id=138752892 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -25)
+spawn_number = 7
+
+[node name="SpawnPoint8" parent="SpawnManager" unique_id=512843285 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, 5)
+spawn_number = 8
+
+[node name="SpawnPoint9" parent="SpawnManager" unique_id=134650099 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2, 5)
+spawn_number = 9
+
+[node name="SpawnPoint10" parent="SpawnManager" unique_id=1356098400 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, -24)
+spawn_number = 10
+
+[node name="SpawnPoint11" parent="SpawnManager" unique_id=225907060 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -24)
+spawn_number = 11
+
+[node name="SpawnPoint12" parent="SpawnManager" unique_id=1102942494 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -24)
+spawn_number = 12
+
+[node name="SpawnPoint13" parent="SpawnManager" unique_id=685861876 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, -24)
+spawn_number = 13
+
+[node name="SpawnPoint14" parent="SpawnManager" unique_id=569557610 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, -12)
+spawn_number = 14
+
+[node name="SpawnPoint15" parent="SpawnManager" unique_id=1578601602 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -12)
+spawn_number = 15
+
+[node name="SpawnPoint16" parent="SpawnManager" unique_id=1566230213 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -12)
+spawn_number = 16
+
+[node name="SpawnPoint17" parent="SpawnManager" unique_id=1700228376 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, -12)
+spawn_number = 17
+
+[node name="SpawnPoint18" parent="SpawnManager" unique_id=1992016520 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, 0)
+spawn_number = 18
+
+[node name="SpawnPoint19" parent="SpawnManager" unique_id=1064382824 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 0)
+spawn_number = 19
+
+[node name="SpawnPoint20" parent="SpawnManager" unique_id=2119812923 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0)
+spawn_number = 20
+
+[node name="SpawnPoint21" parent="SpawnManager" unique_id=1046036661 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 0)
+spawn_number = 21
+
+[node name="SpawnPoint22" parent="SpawnManager" unique_id=1678939829 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, 12)
+spawn_number = 22
+
+[node name="SpawnPoint23" parent="SpawnManager" unique_id=914823177 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 12)
+spawn_number = 23
+
+[node name="SpawnPoint24" parent="SpawnManager" unique_id=1382749338 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 12)
+spawn_number = 24
+
+[node name="SpawnPoint25" parent="SpawnManager" unique_id=1065271597 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 12)
+spawn_number = 25
+
+[node name="SpawnPoint26" parent="SpawnManager" unique_id=713637961 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, 24)
+spawn_number = 26
+
+[node name="SpawnPoint27" parent="SpawnManager" unique_id=606257040 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 24)
+spawn_number = 27
+
+[node name="SpawnPoint28" parent="SpawnManager" unique_id=62791905 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 24)
+spawn_number = 28
+
+[node name="SpawnPoint29" parent="SpawnManager" unique_id=1015715768 instance=ExtResource("3_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2, 24)
+spawn_number = 29
+
+[node name="objects" type="Node3D" parent="." unique_id=140140624]
+
+[node name="table_long_broken" parent="objects" unique_id=1363660768 instance=ExtResource("6_xekno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.722302, 1.1044829, 18.249527)
+
+[node name="pillar_decorated" parent="objects" unique_id=49840498 instance=ExtResource("10_pdec")]
+transform = Transform3D(0.045287788, 0, 0.998974, 0, 1, 0, -0.998974, 0, 0.045287788, 10.840547, 1.1, -15.103952)
+
+[node name="scaffold_pillar_wall_torch" parent="objects" unique_id=1279581449 instance=ExtResource("11_sct1")]
+transform = Transform3D(0.34167376, 0, -0.9398186, 0, 1, 0, 0.9398186, 0, 0.34167376, -16.362751, 1.1, -12.162182)
+
+[node name="scaffold_pillars_connected_torch" parent="objects" unique_id=239397730 instance=ExtResource("12_sct2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.68776, 1.1, -4)
+
+[node name="trunk_large_A" parent="objects" unique_id=1626038831 instance=ExtResource("15_trnk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.1, 12.846334)
+
+[node name="column" parent="objects" unique_id=249744580 instance=ExtResource("19_colu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.48184, 1.1, 15.5322075)
+
+[node name="crate_large" parent="objects" unique_id=621818796 instance=ExtResource("20_crat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1, -4)
+
+[node name="wall_half" parent="objects" unique_id=232481785 instance=ExtResource("21_whlf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.1, 4)
+
+[node name="wall_half2" parent="objects" unique_id=687091600 instance=ExtResource("21_whlf")]
+transform = Transform3D(0.05693986, 0, -0.9983776, 0, 1, 0, 0.9983776, 0, 0.05693986, -5.6401825, 1.1, 4.506255)
+
+[node name="rocks" parent="objects" unique_id=2116987977 instance=ExtResource("22_rcks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.246422, 1.1, 17.872362)
+
+[node name="wall_broken" parent="objects" unique_id=2088679541 instance=ExtResource("14_miaku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.566049, 1.1, -13.916853)

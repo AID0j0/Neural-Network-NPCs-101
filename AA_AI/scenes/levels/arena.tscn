@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://car0xj4hcrab5"]
+
+[ext_resource type="Script" uid="uid://bplfxgbt2e0sj" path="res://scenes/levels/arena_controller.gd" id="1_actrl"]
+[ext_resource type="PackedScene" uid="uid://b0rq8v0wj8q6o" path="res://scenes/entities/entity.tscn" id="2_entity"]
+[ext_resource type="PackedScene" uid="uid://dnlnks2rvpda3" path="res://scenes/entities/controllers/rl_training_controller.tscn" id="3_rlctrl"]
+[ext_resource type="PackedScene" uid="uid://bnfuj6nmeqaq5" path="res://scenes/entities/rigs/knight_rig.tscn" id="4_knight"]
+[ext_resource type="Script" uid="uid://bp3cqrcexanr3" path="res://scenes/levels/game_manager.gd" id="7_gmgr"]
+[ext_resource type="PackedScene" uid="uid://dcombatui0001" path="res://scenes/ui/combat_ui.tscn" id="8_cui"]
+[ext_resource type="Script" uid="uid://6iqxsc2qu4o3" path="res://scenes/levels/rl_manager.gd" id="9_rlmgr"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/skeleton_warrior_rig.tscn" id="11_swar"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/skeleton_minion_rig.tscn" id="12_smin"]
+[ext_resource type="PackedScene" uid="uid://bm52ujo3xgd27" path="res://scenes/entities/rigs/caveman_rig.tscn" id="13_cave"]
+[ext_resource type="PackedScene" uid="uid://dqetmmhkji3fh" path="res://scenes/entities/rigs/skeleton_mage_rig.tscn" id="14_smag"]
+[ext_resource type="PackedScene" uid="uid://kdcopfr5bgdd" path="res://scenes/levels/env_manor.tscn" id="16_env1"]
+[ext_resource type="PackedScene" uid="uid://bt38s2prb5qa" path="res://scenes/levels/env_open_field.tscn" id="19_open"]
+[ext_resource type="PackedScene" uid="uid://hkss64kv8w1j" path="res://scenes/entities/rigs/barbarian_rig.tscn" id="20_barb"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/skeleton_rogue_rig.tscn" id="21_srog"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/necromancer_rig.tscn" id="22_necr"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/vampire_rig.tscn" id="23_vamp"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/witch_rig.tscn" id="24_witc"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/tiefling_rig.tscn" id="25_tief"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/mage_rig.tscn" id="26_mage"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/ranger_rig.tscn" id="27_rang"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/rogue_rig.tscn" id="28_rogu"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rigs/rogue_hooded_rig.tscn" id="29_rogh"]
+[ext_resource type="PackedScene" uid="uid://bdbc046lqclsv" path="res://scenes/levels/env_manor_b0.tscn" id="30_mb0"]
+[ext_resource type="PackedScene" uid="uid://tlbbm7450nd" path="res://scenes/levels/env_manor_b1.tscn" id="31_mb1"]
+[ext_resource type="PackedScene" uid="uid://b5mksrc4qs0w7" path="res://scenes/levels/env_manor_b2.tscn" id="32_mb2"]
+[ext_resource type="PackedScene" uid="uid://di7p6itvoqkcl" path="res://scenes/levels/env_manor_b3.tscn" id="33_mb3"]
+[ext_resource type="PackedScene" uid="uid://8xas23jpu5fy" path="res://scenes/levels/env_full_asylum.tscn" id="34_fa"]
+
+[node name="Arena" type="Node3D" unique_id=1643707353]
+script = ExtResource("1_actrl")
+good_roster = Array[PackedScene]([ExtResource("4_knight"), ExtResource("20_barb"), ExtResource("13_cave"), ExtResource("24_witc"), ExtResource("26_mage"), ExtResource("27_rang"), ExtResource("28_rogu"), ExtResource("29_rogh")])
+evil_roster = Array[PackedScene]([ExtResource("11_swar"), ExtResource("12_smin"), ExtResource("14_smag"), ExtResource("21_srog"), ExtResource("22_necr"), ExtResource("23_vamp"), ExtResource("25_tief")])
+test_npcs_per_team = Array[int]([])
+
+[node name="RLManager" type="Node" parent="." unique_id=931985426]
+script = ExtResource("9_rlmgr")
+
+[node name="GameManager" type="Node" parent="." unique_id=1236009676]
+script = ExtResource("7_gmgr")
+
+[node name="CombatUI" parent="." unique_id=1841126207 instance=ExtResource("8_cui")]
+
+[node name="Entities" type="Node3D" parent="." unique_id=1675112678]
+
+[node name="Player" parent="Entities" unique_id=1780244701 instance=ExtResource("2_entity")]
+controller_scene = ExtResource("3_rlctrl")
+character_rig = ExtResource("11_swar")
+
+[node name="Npcs" type="Node3D" parent="Entities" unique_id=698061761]
+
+[node name="OverviewCamera" type="Camera3D" parent="." unique_id=1309581718]
+transform = Transform3D(-1, 0, 0, 0, 0.9485615, 0.316593, 0, -0.316593, 0.9485615, 0.092, 12.850998, 40.2111)
+fov = 49.5
+
+[node name="Environment" type="Node3D" parent="." unique_id=1962064515]
+
+[node name="Env_Manor" parent="Environment" unique_id=123834242 instance=ExtResource("16_env1")]
+visible = false
+
+[node name="Env_OpenField" parent="Environment" unique_id=877654321 instance=ExtResource("19_open")]
+visible = false
+
+[node name="Env_ManorB0" parent="Environment" unique_id=62623367 instance=ExtResource("30_mb0")]
+visible = false
+
+[node name="Env_ManorB1" parent="Environment" unique_id=22058816 instance=ExtResource("31_mb1")]
+visible = false
+
+[node name="Env_ManorB2" parent="Environment" unique_id=75670077 instance=ExtResource("32_mb2")]
+visible = false
+
+[node name="Env_ManorB3" parent="Environment" unique_id=7059864 instance=ExtResource("33_mb3")]
+
+[node name="Env_FullAsylum" parent="Environment" unique_id=998877665 instance=ExtResource("34_fa")]
+visible = false

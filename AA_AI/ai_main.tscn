@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://daimainscn001"]
+
+[ext_resource type="Script" uid="uid://rrml3k1owinx" path="res://ai_main.gd" id="1_aim"]
+[ext_resource type="Script" uid="uid://cq8som6ysfs2l" path="res://addons/godot_rl_agents/sync.gd" id="2_sync"]
+
+[node name="AiMain" type="Node" unique_id=1855137336]
+script = ExtResource("1_aim")
+
+[node name="Sync" type="Node" parent="." unique_id=395864257]
+script = ExtResource("2_sync")

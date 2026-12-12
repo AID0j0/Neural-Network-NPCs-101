@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://doppctrl00001"]
+
+[ext_resource type="Script" uid="uid://bgi071v4t10s1" path="res://scenes/entities/controllers/hardcoded_brain.gd" id="1_ctrl"]
+
+[node name="EntityController" type="Node" unique_id=1277459516]
+script = ExtResource("1_ctrl")

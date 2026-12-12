@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dusqvxl6fynvm"]
+
+[ext_resource type="PackedScene" uid="uid://b730yewofxgaa" path="res://assets/kaykit/props/sword_1handed.gltf" id="1_sword"]
+
+[node name="SwordProp" type="Node3D" unique_id=1541171837]
+
+[node name="sword" parent="." unique_id=255365861 instance=ExtResource("1_sword")]

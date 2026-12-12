@@ -1,0 +1,136 @@
+[gd_scene load_steps=14 format=3 uid="uid://bt38s2prb5qa"]
+
+[ext_resource type="Script" uid="uid://bxp743u15hw2s" path="res://scenes/levels/spawn_manager.gd" id="1_spmgr"]
+[ext_resource type="PackedScene" uid="uid://vmxdx6o5kvjc" path="res://scenes/levels/spawn_point.tscn" id="2_sppt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.19, 0.28, 0.51, 1)
+sky_horizon_color = Color(0.51, 0.62, 0.71, 1)
+ground_bottom_color = Color(0.21, 0.31, 0.55, 1)
+ground_horizon_color = Color(0.51, 0.62, 0.71, 1)
+ground_curve = 0.13
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.35, 0.35, 0.35, 1)
+ambient_light_sky_contribution = 0.15
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(100, 0.2, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(100, 0.2, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_ground"]
+albedo_color = Color(0.35, 0.3, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_x"]
+size = Vector3(100, 5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(100, 5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_wall"]
+albedo_color = Color(0.45, 0.4, 0.35, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_z"]
+size = Vector3(1, 5, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_z"]
+size = Vector3(1, 5, 100)
+
+[node name="OpenField" type="Node3D" unique_id=540791705]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1648261742]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=2022468749]
+shape = SubResource("BoxShape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=18642549]
+mesh = SubResource("BoxMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial_ground")
+
+[node name="WallNorth" type="StaticBody3D" parent="." unique_id=297547653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -50)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth" unique_id=9227780]
+shape = SubResource("BoxShape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth" unique_id=704823277]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="." unique_id=270630436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth" unique_id=302768674]
+shape = SubResource("BoxShape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth" unique_id=1236424593]
+mesh = SubResource("BoxMesh_wall")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="." unique_id=309086740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast" unique_id=1896835671]
+shape = SubResource("BoxShape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast" unique_id=1209069000]
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="." unique_id=687213878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest" unique_id=2096650444]
+shape = SubResource("BoxShape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest" unique_id=117086468]
+mesh = SubResource("BoxMesh_wall_z")
+surface_material_override/0 = SubResource("StandardMaterial_wall")
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("1_spmgr")
+
+[node name="SpawnPoint1" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -35)
+spawn_number = 1
+
+[node name="SpawnPoint2" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35)
+spawn_number = 2
+
+[node name="SpawnPoint3" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -35)
+spawn_number = 3
+
+[node name="SpawnPoint4" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 0)
+spawn_number = 4
+
+[node name="SpawnPoint5" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+spawn_number = 5
+
+[node name="SpawnPoint6" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 0)
+spawn_number = 6
+
+[node name="SpawnPoint7" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 35)
+spawn_number = 6
+
+[node name="SpawnPoint8" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35)
+spawn_number = 6
+
+[node name="SpawnPoint9" parent="SpawnManager" instance=ExtResource("2_sppt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 35)

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bcle22xcwcgta"]
+
+[ext_resource type="Script" uid="uid://bpluxvfj27t8" path="res://scenes/control/control_hub.gd" id="1_hub"]
+[ext_resource type="Script" uid="uid://2e8ol5y6v0fg" path="res://scenes/control/match_setup.gd" id="2_match"]
+[ext_resource type="Script" uid="uid://bg12x26mmv0jf" path="res://scenes/control/agent_onnx.gd" id="3_agent"]
+[ext_resource type="Script" uid="uid://d0t7l8g7ui5r5" path="res://scenes/control/env_setup.gd" id="4_env"]
+[ext_resource type="Resource" path="res://scenes/levels/difficulty_42.tres" id="5_c0lbs"]
+[ext_resource type="Script" uid="uid://d3bwjq4eklpe0" path="res://scenes/control/training_setup.gd" id="5_train"]
+
+[node name="ControlHub" type="Node" unique_id=400191682]
+script = ExtResource("1_hub")
+
+[node name="MatchSetup" type="Node" parent="." unique_id=270966931]
+script = ExtResource("2_match")
+student_faction = 0
+student_brain = 0
+master_brain = 1
+
+[node name="AgentOnnx" type="Node" parent="." unique_id=596784920]
+script = ExtResource("3_agent")
+
+[node name="EnvSetup" type="Node" parent="." unique_id=540590038]
+script = ExtResource("4_env")
+difficulty = ExtResource("5_c0lbs")
+
+[node name="TrainingSetup" type="Node" parent="." unique_id=1815864308]
+script = ExtResource("5_train")
+control_mode = 0

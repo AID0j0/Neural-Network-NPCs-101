@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/rigs/skeleton_warrior_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Skeleton_Warrior.glb" id="2_mesh"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/skeleton_blade.tscn" id="3_blade"]
+[ext_resource type="PackedScene" path="res://scenes/entities/props/skeleton_shield.tscn" id="4_shield"]
+
+[node name="SkeletonWarriorRig" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Skeleton_Warrior" parent="." instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Warrior/Rig_Medium/Skeleton3D")
+
+[node name="BladeProp" parent="RightHand_Slot" instance=ExtResource("3_blade")]
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.l"
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Warrior/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" instance=ExtResource("4_shield")]

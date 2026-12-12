@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dgixn00yk0v64" path="res://scenes/entities/controllers/human_controller.gd" id="1_ctrl"]
+
+[node name="HumanController" type="Node"]
+script = ExtResource("1_ctrl")

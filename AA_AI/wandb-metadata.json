@@ -1,0 +1,50 @@
+{
+  "os": "Linux-6.8.0-40-generic-x86_64-with-glibc2.39",
+  "python": "CPython 3.12.3",
+  "startedAt": "2026-10-05T09:05:46.736912Z",
+  "args": [
+    "--env_path",
+    "/workspace/Ashen_Arena.x86_64",
+    "--num_envs",
+    "8",
+    "--frames",
+    "2000000000",
+    "--track",
+    "true",
+    "--wandb_project_name",
+    "AshenArena_t1",
+    "--seed",
+    "1"
+  ],
+  "program": "/workspace/BTR_2_1.py",
+  "codePath": "BTR_2_1.py",
+  "codePathLocal": "BTR_2_1.py",
+  "email": "heretic.ai.labs@gmail.com",
+  "root": "/workspace",
+  "host": "1e5301ffb745",
+  "executable": "/usr/bin/python",
+  "cpu_count": 64,
+  "cpu_count_logical": 128,
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "26843545600",
+      "used": "16568320"
+    }
+  },
+  "memory": {
+    "total": "540657913856"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA RTX A4000",
+      "memoryTotal": "17171480576",
+      "cudaCores": 6144,
+      "architecture": "Ampere",
+      "uuid": "GPU-42b9b19d-3e5a-765a-f7c5-67e0d097fbf5"
+    }
+  ],
+  "cudaVersion": "13.0",
+  "writerId": "ze8n4f8u03lmr0p09h1s84wn1thtmmks"
+}

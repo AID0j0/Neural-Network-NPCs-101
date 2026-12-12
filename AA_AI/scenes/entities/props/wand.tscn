@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dq53tbd8xj1d6" path="res://assets/kaykit/props/wand.gltf" id="1_wand"]
+
+[node name="WandProp" type="Node3D"]
+
+[node name="wand" parent="." instance=ExtResource("1_wand")]

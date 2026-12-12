@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/rigs/skeleton_rogue_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Skeleton_Rogue.glb" id="2_mesh"]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/props/skeleton_shield.tscn" id="3_shield"]
+
+[node name="SkeletonRogueRig" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Skeleton_Rogue" parent="." instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.r"
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Rogue/Rig_Medium/Skeleton3D")
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.l"
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Rogue/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" instance=ExtResource("3_shield")]

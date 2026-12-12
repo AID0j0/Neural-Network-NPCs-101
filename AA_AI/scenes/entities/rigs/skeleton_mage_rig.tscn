@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dqetmmhkji3fh"]
+
+[ext_resource type="Script" uid="uid://d3wj8wixhr7my" path="res://scenes/entities/rigs/skeleton_mage_rig.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b1atsmtbsr3h7" path="res://assets/kaykit/characters/Skeleton_Mage.glb" id="2_mesh"]
+
+[ext_resource type="PackedScene" path="res://scenes/entities/props/skeleton_shield.tscn" id="3_shield"]
+
+[node name="SkeletonMageRig" type="Node3D" unique_id=846747254]
+script = ExtResource("1_script")
+
+[node name="Skeleton_Mage" parent="." unique_id=1333960026 instance=ExtResource("2_mesh")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="RightHand_Slot" type="BoneAttachment3D" parent="." unique_id=641473201]
+transform = Transform3D(0.999999, -4.6839318e-07, -4.5751068e-07, 3.9800034e-07, -5.8875344e-07, 0.99999946, -3.9761645e-07, -0.99999946, -5.358822e-07, 0.8831323, 1.0492611, 7.2884757e-07)
+bone_name = "handslot.r"
+bone_idx = 16
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Mage/Rig_Medium/Skeleton3D")
+
+[node name="LeftHand_Slot" type="BoneAttachment3D" parent="."]
+bone_name = "handslot.l"
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton_Mage/Rig_Medium/Skeleton3D")
+
+[node name="ShieldProp" parent="LeftHand_Slot" instance=ExtResource("3_shield")]

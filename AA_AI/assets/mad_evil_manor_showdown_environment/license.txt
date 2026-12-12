@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mad Evil Manor Showdown Environment
+* source:	https://sketchfab.com/3d-models/mad-evil-manor-showdown-environment-b6833ad2ca474d308340b7730675a3bc
+* author:	pyeerz (https://sketchfab.com/pyeerz)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mad Evil Manor Showdown Environment" (https://sketchfab.com/3d-models/mad-evil-manor-showdown-environment-b6833ad2ca474d308340b7730675a3bc) by pyeerz (https://sketchfab.com/pyeerz) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

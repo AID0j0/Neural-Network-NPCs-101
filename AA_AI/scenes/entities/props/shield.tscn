@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" uid="uid://cn67f3p3yv5vh" path="res://assets/kaykit/props/shield_badge.gltf" id="1_shield"]
+
+[node name="ShieldProp" type="Node3D"]
+
+[node name="shield" parent="." instance=ExtResource("1_shield")]

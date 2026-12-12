@@ -1,0 +1,354 @@
+[gd_scene format=3 uid="uid://b0rq8v0wj8q6o"]
+
+[ext_resource type="Script" uid="uid://cjhb6s1u17vol" path="res://scenes/entities/entity.gd" id="1_entity"]
+[ext_resource type="PackedScene" uid="uid://hkss64kv8w1j" path="res://scenes/entities/rigs/barbarian_rig.tscn" id="2_7agfi"]
+[ext_resource type="Animation" uid="uid://cpug5scsr4l1e" path="res://animations/rig_medium/General/Idle_A.res" id="2_le8xv"]
+[ext_resource type="Animation" uid="uid://8n1nkc0a82kh" path="res://animations/rig_medium/General/Death_A.res" id="2_oakcd"]
+[ext_resource type="PackedScene" path="res://scenes/entities/controllers/human_controller.tscn" id="3_ctrl"]
+[ext_resource type="Animation" uid="uid://dfiv24eee3q6j" path="res://animations/rig_medium/General/Death_A_Pose.res" id="3_i0wi1"]
+[ext_resource type="Animation" uid="uid://y6twe8qjga1c" path="res://animations/rig_medium/General/Death_B.res" id="4_x21hv"]
+[ext_resource type="Animation" uid="uid://d0ck6h1phxtkx" path="res://animations/rig_medium/General/Death_B_Pose.res" id="5_fwxou"]
+[ext_resource type="Animation" uid="uid://qsmu4w8l6slq" path="res://animations/rig_medium/MovementAdvanced/Crawling.res" id="5_yli6p"]
+[ext_resource type="Animation" uid="uid://dy5dxodpou2p2" path="res://animations/rig_medium/General/Hit_A.res" id="6_5sb0k"]
+[ext_resource type="Animation" uid="uid://cn8dned7u5jiy" path="res://animations/rig_medium/MovementAdvanced/Crouching.res" id="6_olh17"]
+[ext_resource type="Animation" uid="uid://8d5ygos3b2ia" path="res://animations/rig_medium/General/Hit_B.res" id="7_8yps2"]
+[ext_resource type="Animation" uid="uid://l3gfdo4xtqwv" path="res://animations/rig_medium/General/Idle_B.res" id="9_n5qei"]
+[ext_resource type="Animation" uid="uid://bfbtuvvmkk2aw" path="res://animations/rig_medium/General/Interact.res" id="10_2ho7b"]
+[ext_resource type="Animation" uid="uid://dif2h6kx0w8lb" path="res://animations/rig_medium/CombatMelee/Melee_1H_Attack_Chop.res" id="11_42xvu"]
+[ext_resource type="Animation" uid="uid://bu2ykityuo4og" path="res://animations/rig_medium/MovementBasic/Jump_Full_Long.res" id="11_pvon0"]
+[ext_resource type="Animation" uid="uid://bw5y7v06pot0g" path="res://animations/rig_medium/MovementAdvanced/Dodge_Backward.res" id="11_vr2ek"]
+[ext_resource type="Animation" uid="uid://bd6jq2tw87wik" path="res://animations/rig_medium/MovementAdvanced/Dodge_Forward.res" id="12_5wnxv"]
+[ext_resource type="Animation" uid="uid://dfdy3sx3qyb7n" path="res://animations/rig_medium/MovementBasic/Jump_Full_Short.res" id="12_fmil6"]
+[ext_resource type="Animation" uid="uid://pfblp71sig03" path="res://animations/rig_medium/CombatMelee/Melee_1H_Attack_Jump_Chop.res" id="12_fv2ef"]
+[ext_resource type="Animation" uid="uid://djoucn16lwyi1" path="res://animations/rig_medium/MovementBasic/Jump_Idle.res" id="13_b3s2m"]
+[ext_resource type="Animation" uid="uid://0t44ava1immu" path="res://animations/rig_medium/MovementAdvanced/Dodge_Left.res" id="13_jb5n1"]
+[ext_resource type="Animation" uid="uid://dxxad7myjsxbo" path="res://animations/rig_medium/CombatMelee/Melee_1H_Attack_Slice_Diagonal.res" id="13_k34uw"]
+[ext_resource type="Animation" uid="uid://cwm35ilwxbljc" path="res://animations/rig_medium/MovementAdvanced/Dodge_Right.res" id="14_ep4x2"]
+[ext_resource type="Animation" uid="uid://doy2qkhlkgnh6" path="res://animations/rig_medium/MovementBasic/Jump_Land.res" id="14_pe0b1"]
+[ext_resource type="Animation" uid="uid://buf8clbu7o0v0" path="res://animations/rig_medium/CombatMelee/Melee_1H_Attack_Slice_Horizontal.res" id="14_pvon0"]
+[ext_resource type="Animation" uid="uid://c80i7ikvo02by" path="res://animations/rig_medium/Special/EXPERIMENTAL_Medium_Transform.res" id="14_vehgo"]
+[ext_resource type="Animation" uid="uid://cy7uhcwd0ny0f" path="res://animations/rig_medium/CombatMelee/Melee_1H_Attack_Stab.res" id="15_fmil6"]
+[ext_resource type="Animation" uid="uid://cobx4fg36y0aw" path="res://animations/rig_medium/MovementBasic/Jump_Start.res" id="15_re22h"]
+[ext_resource type="Animation" uid="uid://djch5778xfw4c" path="res://animations/rig_medium/CombatMelee/Melee_2H_Attack_Chop.res" id="16_b3s2m"]
+[ext_resource type="Animation" uid="uid://dhpnekpn8fkwd" path="res://animations/rig_medium/CombatMelee/Melee_2H_Attack_Slice.res" id="17_pe0b1"]
+[ext_resource type="Animation" uid="uid://ckvym7tsbksfs" path="res://animations/rig_medium/CombatMelee/Melee_2H_Attack_Spin.res" id="18_re22h"]
+[ext_resource type="Animation" uid="uid://1d35g3nks666" path="res://animations/rig_medium/CombatMelee/Melee_2H_Attack_Spinning.res" id="19_12k4p"]
+[ext_resource type="Animation" uid="uid://bxqccbrnf2fo8" path="res://animations/rig_medium/CombatMelee/Melee_2H_Attack_Stab.res" id="20_wv1u3"]
+[ext_resource type="Animation" uid="uid://cpqw32uk38he6" path="res://animations/rig_medium/CombatMelee/Melee_2H_Idle.res" id="21_a4ljf"]
+[ext_resource type="Animation" uid="uid://cwldnygfsd41o" path="res://animations/rig_medium/CombatMelee/Melee_Block.res" id="22_41ak5"]
+[ext_resource type="Animation" uid="uid://6tpv8nstcnhp" path="res://animations/rig_medium/CombatMelee/Melee_Block_Attack.res" id="23_mf2n1"]
+[ext_resource type="Animation" uid="uid://76tqoj7jqiet" path="res://animations/rig_medium/CombatMelee/Melee_Block_Hit.res" id="24_ven8g"]
+[ext_resource type="Animation" uid="uid://d1x8xm44oo5fs" path="res://animations/rig_medium/CombatMelee/Melee_Blocking.res" id="25_oecvd"]
+[ext_resource type="Animation" uid="uid://112ogr22sd7n" path="res://animations/rig_medium/CombatMelee/Melee_Dualwield_Attack_Chop.res" id="26_enfeo"]
+[ext_resource type="Animation" uid="uid://be53evl1f4dfi" path="res://animations/rig_medium/CombatMelee/Melee_Dualwield_Attack_Slice.res" id="27_5312g"]
+[ext_resource type="Animation" uid="uid://m8rwm3ubp400" path="res://animations/rig_medium/CombatMelee/Melee_Dualwield_Attack_Stab.res" id="28_p1f0l"]
+[ext_resource type="Animation" uid="uid://dnxf71tn0kkwm" path="res://animations/rig_medium/CombatMelee/Melee_Unarmed_Attack_Kick.res" id="29_5kr3b"]
+[ext_resource type="Animation" uid="uid://db35qqj43jk4p" path="res://animations/rig_medium/CombatMelee/Melee_Unarmed_Attack_Punch_A.res" id="30_wbrjs"]
+[ext_resource type="Animation" uid="uid://g6h73upd4uc6" path="res://animations/rig_medium/CombatMelee/Melee_Unarmed_Idle.res" id="31_tldag"]
+[ext_resource type="Animation" uid="uid://dhiujx62gph1l" path="res://animations/rig_medium/General/PickUp.res" id="32_0ec5f"]
+[ext_resource type="Animation" uid="uid://11t0v5qvs3pl" path="res://animations/rig_medium/General/Spawn_Air.res" id="33_pf0u5"]
+[ext_resource type="Animation" uid="uid://dbnf1lth3de6e" path="res://animations/rig_medium/General/Spawn_Ground.res" id="34_gbkg4"]
+[ext_resource type="Animation" uid="uid://cskaohiid8l7h" path="res://animations/rig_medium/General/T-Pose.res" id="35_k2vkp"]
+[ext_resource type="Animation" uid="uid://1k8pk8mtwt8j" path="res://animations/rig_medium/General/Throw.res" id="36_ic5cm"]
+[ext_resource type="Animation" uid="uid://d3g17l4k6f3jd" path="res://animations/rig_medium/General/Use_Item.res" id="37_56qx2"]
+[ext_resource type="Animation" uid="uid://bakwqjdivpjcn" path="res://animations/rig_medium/MovementBasic/Running_A.res" id="38_12k4p"]
+[ext_resource type="Animation" uid="uid://c0d5uo6cvlycj" path="res://animations/rig_medium/MovementBasic/Running_B.res" id="39_wv1u3"]
+[ext_resource type="Animation" uid="uid://dqesnljn2e0wl" path="res://animations/rig_medium/MovementBasic/T-Pose.res" id="43_a4ljf"]
+[ext_resource type="Animation" uid="uid://o2pb8t4gw2h4" path="res://animations/rig_medium/CombatRanged/Ranged_1H_Aiming.res" id="43_dlo8b"]
+[ext_resource type="Animation" uid="uid://bgcmp7ybx73fc" path="res://animations/rig_medium/CombatRanged/Ranged_1H_Reload.res" id="44_s615d"]
+[ext_resource type="Animation" uid="uid://bwtupttgj0q7c" path="res://animations/rig_medium/CombatRanged/Ranged_1H_Shoot.res" id="45_mp188"]
+[ext_resource type="Animation" uid="uid://skmk1ddurqpy" path="res://animations/rig_medium/MovementBasic/Walking_A.res" id="46_41ak5"]
+[ext_resource type="Animation" uid="uid://ritcdlwu01xs" path="res://animations/rig_medium/CombatRanged/Ranged_1H_Shooting.res" id="46_goqf3"]
+[ext_resource type="Animation" uid="uid://bxomv7chbb1h8" path="res://animations/rig_medium/CombatRanged/Ranged_2H_Aiming.res" id="47_27oty"]
+[ext_resource type="Animation" uid="uid://b8ahfjc2pw1fk" path="res://animations/rig_medium/CombatRanged/Ranged_2H_Reload.res" id="48_7dtkr"]
+[ext_resource type="Animation" uid="uid://ddj3vyvchs5xs" path="res://animations/rig_medium/CombatRanged/Ranged_2H_Shoot.res" id="49_ueefp"]
+[ext_resource type="Animation" uid="uid://vqvb70eti077" path="res://animations/rig_medium/CombatRanged/Ranged_2H_Shooting.res" id="50_irdr5"]
+[ext_resource type="Animation" uid="uid://vm3ofvdhv3xr" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Aiming_Idle.res" id="51_6sl87"]
+[ext_resource type="Animation" uid="uid://dhqhxkp3ccw2" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Draw.res" id="52_tkqvl"]
+[ext_resource type="Animation" uid="uid://cn78dq6366r3h" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Draw_Up.res" id="53_pkpc6"]
+[ext_resource type="Animation" uid="uid://23xqkcapvuj7" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Idle.res" id="54_xfh2y"]
+[ext_resource type="Animation" uid="uid://bl1ado7ygrmc7" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Release.res" id="55_kchll"]
+[ext_resource type="Animation" uid="uid://brk3bt3wepe5v" path="res://animations/rig_medium/CombatRanged/Ranged_Bow_Release_Up.res" id="56_xmvks"]
+[ext_resource type="Animation" uid="uid://dtbwfy446kw2d" path="res://animations/rig_medium/CombatRanged/Ranged_Magic_Raise.res" id="57_bbrfc"]
+[ext_resource type="Animation" uid="uid://djw04l57dfle6" path="res://animations/rig_medium/CombatRanged/Ranged_Magic_Shoot.res" id="58_78fwx"]
+[ext_resource type="Animation" uid="uid://b1ru7sc0jv5gh" path="res://animations/rig_medium/CombatRanged/Ranged_Magic_Spellcasting.res" id="59_o6wxo"]
+[ext_resource type="Animation" uid="uid://uawtyth371ip" path="res://animations/rig_medium/CombatRanged/Ranged_Magic_Spellcasting_Long.res" id="60_k3t6p"]
+[ext_resource type="Animation" uid="uid://cnhwvvh8c02l4" path="res://animations/rig_medium/CombatRanged/Ranged_Magic_Summon.res" id="61_3td8b"]
+[ext_resource type="Animation" uid="uid://byq41mdlm3j8e" path="res://animations/rig_medium/MovementAdvanced/Running_HoldingBow.res" id="68_3mr6r"]
+[ext_resource type="Animation" uid="uid://bmxp4w5aaj6os" path="res://animations/rig_medium/MovementAdvanced/Running_HoldingRifle.res" id="69_unrsf"]
+[ext_resource type="Animation" uid="uid://cjafgjafjn1ij" path="res://animations/rig_medium/MovementAdvanced/Running_Strafe_Left.res" id="70_lv8n1"]
+[ext_resource type="Animation" uid="uid://bioravpjt7mpw" path="res://animations/rig_medium/MovementAdvanced/Running_Strafe_Right.res" id="71_scug4"]
+[ext_resource type="Animation" uid="uid://duqpfeakytofd" path="res://animations/rig_medium/Special/Skeletons_Awaken_Floor.res" id="72_wi7ar"]
+[ext_resource type="Animation" uid="uid://s58v1fouuqmq" path="res://animations/rig_medium/MovementAdvanced/Sneaking.res" id="72_y6tu5"]
+[ext_resource type="Animation" uid="uid://wyb44rpwgkk6" path="res://animations/rig_medium/Special/Skeletons_Awaken_Floor_Long.res" id="73_xga5s"]
+[ext_resource type="Animation" uid="uid://w4ictv7b2vtk" path="res://animations/rig_medium/Special/Skeletons_Awaken_Standing.res" id="74_l7mmo"]
+[ext_resource type="Animation" uid="uid://1rdq3y706p48" path="res://animations/rig_medium/Special/Skeletons_Death.res" id="75_sp1dk"]
+[ext_resource type="Animation" uid="uid://cce8qiu51pyct" path="res://animations/rig_medium/Special/Skeletons_Death_Pose.res" id="76_6f0vq"]
+[ext_resource type="Animation" uid="uid://t4shqng7wki8" path="res://animations/rig_medium/Special/Skeletons_Death_Resurrect.res" id="77_1ydra"]
+[ext_resource type="Animation" uid="uid://cdhp8e4hciku" path="res://animations/rig_medium/MovementAdvanced/T-Pose.res" id="77_7sleo"]
+[ext_resource type="Animation" uid="uid://mqrydwb2dexc" path="res://animations/rig_medium/Special/Skeletons_Idle.res" id="78_ddmnd"]
+[ext_resource type="Animation" uid="uid://byn1m74ym00ef" path="res://animations/rig_medium/Special/Skeletons_Inactive_Floor_Pose.res" id="79_mse1t"]
+[ext_resource type="Animation" uid="uid://b8wdw3l61jr8w" path="res://animations/rig_medium/Special/Skeletons_Inactive_Standing_Pose.res" id="80_xjt01"]
+[ext_resource type="Animation" uid="uid://epske14hsvpd" path="res://animations/rig_medium/Special/Skeletons_Spawn_Ground.res" id="81_d6xrt"]
+[ext_resource type="Animation" uid="uid://cf4ikuyp8ukpp" path="res://animations/rig_medium/MovementAdvanced/Walking_Backwards.res" id="81_vmri2"]
+[ext_resource type="Animation" uid="uid://dey8wuippdkkf" path="res://animations/rig_medium/Special/Skeletons_Taunt.res" id="82_qbd13"]
+[ext_resource type="PackedScene" uid="uid://baaywi3arsl2m" path="res://addons/godot_rl_agents/sensors/sensors_3d/RGBCameraSensor3D.tscn" id="82_sensor"]
+[ext_resource type="Script" uid="uid://c0bvongoqkifh" path="res://scenes/combat/combat_component.gd" id="83_combat"]
+[ext_resource type="Animation" uid="uid://g3sbmaa1js5r" path="res://animations/rig_medium/Special/Skeletons_Taunt_Longer.res" id="83_q2lx5"]
+[ext_resource type="Animation" uid="uid://3r03omt2ju4q" path="res://animations/rig_medium/Special/Skeletons_Walking.res" id="84_8wb3t"]
+[ext_resource type="PackedScene" uid="uid://dsword2h01" path="res://scenes/combat/sword_2handed.tscn" id="84_weapon"]
+[ext_resource type="Animation" uid="uid://swcktwwd2smm" path="res://animations/rig_medium/Special/T-Pose.res" id="91_jwusq"]
+[ext_resource type="Animation" path="res://animations/rig_medium/Special/Dizzy_Idle.res" id="92_dizzy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_entity"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hmr76"]
+_data = {
+&"Crawling": ExtResource("5_yli6p"),
+&"Crouching": ExtResource("6_olh17"),
+&"Death_A": ExtResource("2_oakcd"),
+&"Death_A_Pose": ExtResource("3_i0wi1"),
+&"Death_B": ExtResource("4_x21hv"),
+&"Death_B_Pose": ExtResource("5_fwxou"),
+&"Dizzy_Idle": ExtResource("92_dizzy"),
+&"Dodge_Backward": ExtResource("11_vr2ek"),
+&"Dodge_Forward": ExtResource("12_5wnxv"),
+&"Dodge_Left": ExtResource("13_jb5n1"),
+&"Dodge_Right": ExtResource("14_ep4x2"),
+&"EXPERIMENTAL_Medium_Transform": ExtResource("14_vehgo"),
+&"Hit_A": ExtResource("6_5sb0k"),
+&"Hit_B": ExtResource("7_8yps2"),
+&"Idle_A": ExtResource("2_le8xv"),
+&"Idle_B": ExtResource("9_n5qei"),
+&"Interact": ExtResource("10_2ho7b"),
+&"Jump_Full_Long": ExtResource("11_pvon0"),
+&"Jump_Full_Short": ExtResource("12_fmil6"),
+&"Jump_Idle": ExtResource("13_b3s2m"),
+&"Jump_Land": ExtResource("14_pe0b1"),
+&"Jump_Start": ExtResource("15_re22h"),
+&"Melee_1H_Attack_Chop": ExtResource("11_42xvu"),
+&"Melee_1H_Attack_Jump_Chop": ExtResource("12_fv2ef"),
+&"Melee_1H_Attack_Slice_Diagonal": ExtResource("13_k34uw"),
+&"Melee_1H_Attack_Slice_Horizontal": ExtResource("14_pvon0"),
+&"Melee_1H_Attack_Stab": ExtResource("15_fmil6"),
+&"Melee_2H_Attack_Chop": ExtResource("16_b3s2m"),
+&"Melee_2H_Attack_Slice": ExtResource("17_pe0b1"),
+&"Melee_2H_Attack_Spin": ExtResource("18_re22h"),
+&"Melee_2H_Attack_Spinning": ExtResource("19_12k4p"),
+&"Melee_2H_Attack_Stab": ExtResource("20_wv1u3"),
+&"Melee_2H_Idle": ExtResource("21_a4ljf"),
+&"Melee_Block": ExtResource("22_41ak5"),
+&"Melee_Block_Attack": ExtResource("23_mf2n1"),
+&"Melee_Block_Hit": ExtResource("24_ven8g"),
+&"Melee_Blocking": ExtResource("25_oecvd"),
+&"Melee_Dualwield_Attack_Chop": ExtResource("26_enfeo"),
+&"Melee_Dualwield_Attack_Slice": ExtResource("27_5312g"),
+&"Melee_Dualwield_Attack_Stab": ExtResource("28_p1f0l"),
+&"Melee_Unarmed_Attack_Kick": ExtResource("29_5kr3b"),
+&"Melee_Unarmed_Attack_Punch_A": ExtResource("30_wbrjs"),
+&"Melee_Unarmed_Idle": ExtResource("31_tldag"),
+&"PickUp": ExtResource("32_0ec5f"),
+&"Ranged_1H_Aiming": ExtResource("43_dlo8b"),
+&"Ranged_1H_Reload": ExtResource("44_s615d"),
+&"Ranged_1H_Shoot": ExtResource("45_mp188"),
+&"Ranged_1H_Shooting": ExtResource("46_goqf3"),
+&"Ranged_2H_Aiming": ExtResource("47_27oty"),
+&"Ranged_2H_Reload": ExtResource("48_7dtkr"),
+&"Ranged_2H_Shoot": ExtResource("49_ueefp"),
+&"Ranged_2H_Shooting": ExtResource("50_irdr5"),
+&"Ranged_Bow_Aiming_Idle": ExtResource("51_6sl87"),
+&"Ranged_Bow_Draw": ExtResource("52_tkqvl"),
+&"Ranged_Bow_Draw_Up": ExtResource("53_pkpc6"),
+&"Ranged_Bow_Idle": ExtResource("54_xfh2y"),
+&"Ranged_Bow_Release": ExtResource("55_kchll"),
+&"Ranged_Bow_Release_Up": ExtResource("56_xmvks"),
+&"Ranged_Magic_Raise": ExtResource("57_bbrfc"),
+&"Ranged_Magic_Shoot": ExtResource("58_78fwx"),
+&"Ranged_Magic_Spellcasting": ExtResource("59_o6wxo"),
+&"Ranged_Magic_Spellcasting_Long": ExtResource("60_k3t6p"),
+&"Ranged_Magic_Summon": ExtResource("61_3td8b"),
+&"Running_A": ExtResource("38_12k4p"),
+&"Running_B": ExtResource("39_wv1u3"),
+&"Running_HoldingBow": ExtResource("68_3mr6r"),
+&"Running_HoldingRifle": ExtResource("69_unrsf"),
+&"Running_Strafe_Left": ExtResource("70_lv8n1"),
+&"Running_Strafe_Right": ExtResource("71_scug4"),
+&"Skeletons_Awaken_Floor": ExtResource("72_wi7ar"),
+&"Skeletons_Awaken_Floor_Long": ExtResource("73_xga5s"),
+&"Skeletons_Awaken_Standing": ExtResource("74_l7mmo"),
+&"Skeletons_Death": ExtResource("75_sp1dk"),
+&"Skeletons_Death_Pose": ExtResource("76_6f0vq"),
+&"Skeletons_Death_Resurrect": ExtResource("77_1ydra"),
+&"Skeletons_Idle": ExtResource("78_ddmnd"),
+&"Skeletons_Inactive_Floor_Pose": ExtResource("79_mse1t"),
+&"Skeletons_Inactive_Standing_Pose": ExtResource("80_xjt01"),
+&"Skeletons_Spawn_Ground": ExtResource("81_d6xrt"),
+&"Skeletons_Taunt": ExtResource("82_qbd13"),
+&"Skeletons_Taunt_Longer": ExtResource("83_q2lx5"),
+&"Skeletons_Walking": ExtResource("84_8wb3t"),
+&"Sneaking": ExtResource("72_y6tu5"),
+&"Spawn_Air": ExtResource("33_pf0u5"),
+&"Spawn_Ground": ExtResource("34_gbkg4"),
+&"T-Pose": ExtResource("35_k2vkp"),
+&"T-Pose 2": ExtResource("43_a4ljf"),
+&"T-Pose 3": ExtResource("77_7sleo"),
+&"T-Pose 4": ExtResource("91_jwusq"),
+&"Throw": ExtResource("36_ic5cm"),
+&"Use_Item": ExtResource("37_56qx2"),
+&"Walking_A": ExtResource("46_41ak5"),
+&"Walking_Backwards": ExtResource("81_vmri2")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_12k4p"]
+animation = &"Melee_Block"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_re22h"]
+animation = &"Melee_1H_Attack_Stab"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fmil6"]
+filter_enabled = true
+filters = [".", "Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:hips", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:root", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r", "SecondAttackTimer"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dlo8b"]
+animation = &"Ranged_Magic_Shoot"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s615d"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fmil6"]
+animation = &"Idle_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b3s2m"]
+animation = &"Jump_Full_Short"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pe0b1"]
+animation = &"Running_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_strafe_left"]
+animation = &"Running_Strafe_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_strafe_right"]
+animation = &"Running_Strafe_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_walk_back"]
+animation = &"Walking_Backwards"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_walking"]
+animation = &"Walking_A"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_loco"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_pe0b1")
+blend_point_0/pos = Vector2(0, -1)
+blend_point_0/name = &"0"
+blend_point_1/node = SubResource("AnimationNodeAnimation_strafe_left")
+blend_point_1/pos = Vector2(-1, 0)
+blend_point_1/name = &"1"
+blend_point_2/node = SubResource("AnimationNodeAnimation_strafe_right")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"2"
+blend_point_3/node = SubResource("AnimationNodeAnimation_walk_back")
+blend_point_3/pos = Vector2(0, 1)
+blend_point_3/name = &"3"
+blend_point_4/node = SubResource("AnimationNodeAnimation_walking")
+blend_point_4/pos = Vector2(0, -0.5)
+blend_point_4/name = &"4"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_re22h"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_12k4p"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wv1u3"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a4ljf"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_41ak5"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mf2n1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ven8g"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_oecvd"]
+states/Idle_A/node = SubResource("AnimationNodeAnimation_fmil6")
+states/Idle_A/position = Vector2(407, 24)
+states/Jump_Full_Short/node = SubResource("AnimationNodeAnimation_b3s2m")
+states/Jump_Full_Short/position = Vector2(521, 130)
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace2D_loco")
+states/Locomotion/position = Vector2(635, 80)
+transitions = ["Start", "Idle_A", SubResource("AnimationNodeStateMachineTransition_re22h"), "Idle_A", "Locomotion", SubResource("AnimationNodeStateMachineTransition_12k4p"), "Locomotion", "Jump_Full_Short", SubResource("AnimationNodeStateMachineTransition_wv1u3"), "Jump_Full_Short", "Idle_A", SubResource("AnimationNodeStateMachineTransition_a4ljf"), "Locomotion", "Idle_A", SubResource("AnimationNodeStateMachineTransition_41ak5"), "Idle_A", "Jump_Full_Short", SubResource("AnimationNodeStateMachineTransition_mf2n1"), "Jump_Full_Short", "Locomotion", SubResource("AnimationNodeStateMachineTransition_ven8g")]
+graph_offset = Vector2(-14, -30)
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_pe0b1"]
+filter_enabled = true
+filters = ["Rig_Medium/Skeleton3D:chest", "Rig_Medium/Skeleton3D:hand.l", "Rig_Medium/Skeleton3D:hand.r", "Rig_Medium/Skeleton3D:handslot.l", "Rig_Medium/Skeleton3D:handslot.r", "Rig_Medium/Skeleton3D:head", "Rig_Medium/Skeleton3D:lowerarm.l", "Rig_Medium/Skeleton3D:lowerarm.r", "Rig_Medium/Skeleton3D:spine", "Rig_Medium/Skeleton3D:upperarm.l", "Rig_Medium/Skeleton3D:upperarm.r", "Rig_Medium/Skeleton3D:wrist.l", "Rig_Medium/Skeleton3D:wrist.r"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_00hii"]
+nodes/output/position = Vector2(740, 180)
+nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_oecvd")
+nodes/MoveStateMachine/position = Vector2(-760, -60)
+nodes/AttackOneShot/node = SubResource("AnimationNodeOneShot_fmil6")
+nodes/AttackOneShot/position = Vector2(0, 200)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_12k4p")
+"nodes/Animation 2/position" = Vector2(-643.47217, 377.10306)
+nodes/ShieldBlend/node = SubResource("AnimationNodeBlend2_pe0b1")
+nodes/ShieldBlend/position = Vector2(-300, -20)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_re22h")
+nodes/Animation/position = Vector2(-282.3064, 555.14124)
+nodes/ExtraAnimation/node = SubResource("AnimationNodeAnimation_dlo8b")
+nodes/ExtraAnimation/position = Vector2(180, 520)
+nodes/ExtraOneShot/node = SubResource("AnimationNodeOneShot_s615d")
+nodes/ExtraOneShot/position = Vector2(440, 180)
+node_connections = [&"output", 0, &"ExtraOneShot", &"AttackOneShot", 0, &"ShieldBlend", &"AttackOneShot", 1, &"Animation", &"ShieldBlend", 0, &"MoveStateMachine", &"ShieldBlend", 1, &"Animation 2", &"ExtraOneShot", 0, &"AttackOneShot", &"ExtraOneShot", 1, &"ExtraAnimation"]
+
+[node name="Entity" type="CharacterBody3D" unique_id=1332101646]
+floor_max_angle = 0.97563905
+script = ExtResource("1_entity")
+controller_scene = ExtResource("3_ctrl")
+character_rig = ExtResource("2_7agfi")
+max_turn_rate = 130.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=788244280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_entity")
+
+[node name="CameraPivot" type="SpringArm3D" parent="." unique_id=397985496]
+transform = Transform3D(1, 0, 0, 0, 0.6620366, 0.7494716, 0, -0.7494716, 0.6620366, 0, 3.8860972, 0)
+spring_length = 6.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1060083512]
+current = false
+
+[node name="CharacterRig" parent="." unique_id=1762023992 instance=ExtResource("2_7agfi")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1101074368]
+root_node = NodePath("../CharacterRig/Barbarian")
+libraries/ = SubResource("AnimationLibrary_hmr76")
+autoplay = &"Idle_A"
+
+[node name="RGBCameraSensor3D" parent="." unique_id=97446274 instance=ExtResource("82_sensor")]
+render_image_resolution = Vector2i(84, 84)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=58639197]
+active = false
+root_node = NodePath("../CharacterRig/Barbarian")
+tree_root = SubResource("AnimationNodeBlendTree_00hii")
+anim_player = NodePath("../AnimationPlayer")
+parameters/MoveStateMachine/Locomotion/blend_position = Vector2(0, 0)
+parameters/AttackOneShot/active = false
+parameters/AttackOneShot/internal_active = false
+parameters/AttackOneShot/request = 0
+parameters/ShieldBlend/blend_amount = 0.0
+parameters/ExtraOneShot/active = false
+parameters/ExtraOneShot/internal_active = false
+parameters/ExtraOneShot/request = 0
+
+[node name="CombatComponent" type="Node3D" parent="." unique_id=187328074]
+script = ExtResource("83_combat")
+weapon_scene = ExtResource("84_weapon")
